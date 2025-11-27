@@ -1,0 +1,15 @@
+[
+    {
+        "model": "provider.provider",
+        "pk": 1,
+        "fields": {
+            "name": "netex24",
+            "config": {
+                "api_id": "84C4DB13537E4AE7",
+                "project_id": "GRPWJD-UC73R-7B362U",
+                "public_key_base64": "MIGbMBAGByqGSM49AgEGBSuBBAAjA4GGAAQBU+2j5U/5R1J9IVuEO1x3yPxeEtBXblH9yjepfGWsfPBcQWqjeRPpxGtFcmqMSZKhFGPcWY5uwc3lLIGiRTrKc4oBqK3UXMU+uiJ2LOt4ukmX/uBZmebBWxhO92hNiDxgpmyUmLr6hKKR/Su6pKaWEXzLrRAkkVPxf/PhpGR+havSR1s=",
+                "private_key_base64": "MIHcAgEBBEIAHrJyCAPO6Toxo65Z3gCUz6eiu8OJ4u2TIilE2Vs2QA77/Xg6hAne0yvYfSBfyB0cSpxGzYCxO3868Ld6tfIHzlWgBwYFK4EEACOhgYkDgYYABAEOLL7mronaRzQrarhPw4cDKAzd05fFI1bKFY75ZlOM0yKokg9mt0lpxkptsW0PbmGEnaIduz2CEFd9LC4eNXAB7AC3n1nBhtu4dc64b0LhE7Wbs6lN8Hi9ChNDwcVBQQ4gjf1JMp2LVwT/wvGprZfwo0n2Wddgr/zHg1Fd5ZzLOSkPTA=="
+            }
+        }
+    }
+]

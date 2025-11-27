@@ -1,0 +1,84 @@
+[tool.poetry]
+name = "multipayment"
+version = "0.0.9"
+description = "multipayment"
+authors = ["Aleksei Kuzmin <drmartiner@gmail.com>"]
+
+[tool.poetry.dependencies]
+python = "^3.11.0"
+django = "^5.0.1"
+gunicorn = "^21.2.0"
+psycopg2-binary = "^2.9.9"
+pillow = "^10.2.0"
+pilkit = "^3.0"
+json-log-formatter = "^0.5.2"
+python-json-logger = "^2.0.7"
+django-environ = "^0.11.2"
+dj-database-url = "^2.1.0"
+django-solo = "^2.2.0"
+django-cors-headers = "^4.3.1"
+redis = "^5.0.1"
+django-redis = "^5.4.0"
+validators = "^0.22.0"
+django-split-settings = "^1.2.0"
+django-jsoneditor = "^0.2.4"
+django-prometheus = "^2.3.1"
+django-multiselectfield = "^0.1.12"
+django-ipware = "^6.0.3"
+django-admin-rangefilter = "^0.12.0"
+django-admin-sortable2 = "^2.1.10"
+django-rest-framework = "^0.1.0"
+django-filter = "^23.5"
+djangorestframework-gis = "^1.0"
+djoser = "^2.2.2"
+drf-yasg = "^1.21.7"
+django-rest-swagger = "^2.2.0"
+drf-recaptcha = "^3.0.0"
+drf-extra-fields = "^3.7.0"
+click = "^8.1.7"
+celery = "^5.3.6"
+django-celery-results = "^2.5.1"
+django-celery-beat = { git = "https://github.com/celery/django-celery-beat", branch = "main" }
+flower = "^2.0.1"
+django-fsm = "^2.8.1"
+django-fsm-log = "^3.1.0"
+httpx = "^0.26.0"
+ecdsa = "^0.18.0"
+jsonschema = "^4.21.1"
+python-dateutil = "^2.8.2"
+django-nested-inline = "^0.4.6"
+
+[tool.poetry.group.dev.dependencies]
+pre-commit = "^3.6.0"
+isort = "^5.13.2"
+seed-isort-config = "^2.2.0"
+black = "^23.12.1"
+flake8 = "^7.0.0"
+autoflake = "^2.2.1"
+bandit = "^1.7.6"
+parameterized = "^0.9.0"
+mock = "^5.1.0"
+requests-mock = "^1.11.0"
+django-dynamic-fixture = "^4.0.1"
+
+[tool.isort]
+line_length = 120
+multi_line_output = 3
+include_trailing_comma = true
+sections = ['FUTURE', 'STDLIB', 'THIRDPARTY', 'DJANGO', 'FIRSTPARTY', 'LOCALFOLDER']
+known_django = ['django']
+known_third_party = ["celery", "corsheaders", "dateutil", "dj_database_url", "django_dynamic_fixture", "django_filters", "django_prometheus", "drf_yasg", "ecdsa", "environ", "fastapi", "ipware", "json_log_formatter", "jsoneditor", "jsonschema", "mock", "nested_inline", "parameterized", "pydantic", "pytz", "requests", "requests_mock", "rest_framework", "services", "solo", "split_settings", "starlette", "structures", "uvicorn", "validators"]
+
+[tool.black]
+line-length = 120
+exclude = '''
+/(
+  \.git
+  | tmp/
+  | data/
+)/
+'''
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"

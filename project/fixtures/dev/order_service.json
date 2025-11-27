@@ -1,0 +1,42 @@
+[
+    {
+        "model": "order.service",
+        "pk": 1,
+        "fields": {
+            "name": "sber",
+            "method": "p2p",
+            "image": 1,
+            "is_active": true
+        }
+    },
+    {
+        "model": "order.service",
+        "pk": 2,
+        "fields": {
+            "name": "sber",
+            "method": "sbp",
+            "image": 1,
+            "is_active": true
+        }
+    },
+    {
+        "model": "order.service",
+        "pk": 3,
+        "fields": {
+            "name": "tinkoff",
+            "method": "sbp",
+            "image": 2,
+            "is_active": true
+        }
+    },
+    {
+        "model": "order.service",
+        "pk": 4,
+        "fields": {
+            "name": "tinkoff",
+            "method": "p2p",
+            "image": 2,
+            "is_active": true
+        }
+    }
+]

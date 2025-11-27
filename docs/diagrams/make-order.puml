@@ -1,0 +1,46 @@
+@startuml
+
+actor Client as c
+actor Merchant as m
+participant "pay-form-online.com" as p
+
+autonumber
+
+== Выбор сервиса для оплаты ==
+c -> m: GET /api/service
+m -> p: GET /api/v1/merchant/service/order
+p -> m: [{...}, ...]
+m -> c: [{...}, ...]
+c -> c: Отрисовка сервисов
+
+== Заполнение платежной формы на стороне клиента ==
+c -> c: Выбор валюты (<currency>) и суммы (<amount>)
+
+== Создание ордера на стороне мерчанта и отправку на сторону PayFormOnline ==
+c -> m: POST {<service>, <currency>, <amount>} /api/order
+m -> m: Создание ордера с ID=<merchant_external_id>
+m -> c: {<ID>, ...}
+m --> p: POST {<service>, <currency>, <amount>, <merchant_external_id>, <callback_url>, <expired>, ...}\n/api/v1/merchant/order/
+p -> p: Создание ордера
+p -> m: {<PayFormOnlineID>, ...}
+m -> m: Сохранение <PayFormOnlineID> в созданный ордер
+
+== Получение реквизитов для оплаты ==
+c -> m: GET /api/order/<merchant_external_id>/
+m -> p: GET /api/v1/order/<merchant_external_id>/external/
+p -> m: {<status>, <requisites>, ...}
+m -> c: {<status>, <requisites>, ...}
+c -> c: Оплата по платежным реквизитам
+
+== Получение уведомления об оплате ==
+p --> m: POST {<status>, <recalculated_amount>} <callback_url>
+m -> m: Обновление статуса ордера
+
+== Обновление статуса ордера на стороне клиента ==
+c -> m: GET /api/order/<merchant_external_id>/
+m -> p: GET /api/v1/order/<merchant_external_id>/external/
+p -> m: {<status>, ...}
+m -> c: {<status>, ...}
+c -> c: Обновление статуса
+
+@enduml

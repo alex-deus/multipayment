@@ -1,0 +1,30 @@
+[
+    {
+        "model": "order.direction",
+        "pk": 1,
+        "fields": {
+            "provider": 1,
+            "service": 1,
+            "currency": "rub",
+            "min_amount": 1,
+            "max_amount": 50000,
+            "is_active": true,
+            "created": "2024-02-07T08:05:27.419Z",
+            "updated": "2024-02-07T08:05:27.419Z"
+        }
+    },
+    {
+        "model": "order.direction",
+        "pk": 2,
+        "fields": {
+            "provider": 1,
+            "service": 2,
+            "currency": "rub",
+            "min_amount": 1,
+            "max_amount": 200,
+            "is_active": true,
+            "created": "2024-02-07T08:05:42.141Z",
+            "updated": "2024-02-07T08:05:42.141Z"
+        }
+    }
+]

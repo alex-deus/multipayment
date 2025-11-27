@@ -1,0 +1,18 @@
+[
+    {
+        "model": "order.serviceimage",
+        "pk": 1,
+        "fields": {
+            "image": "services/sber.png",
+            "name": "sber"
+        }
+    },
+    {
+        "model": "order.serviceimage",
+        "pk": 2,
+        "fields": {
+            "image": "services/tinkoff.png",
+            "name": "tinkoff"
+        }
+    }
+]

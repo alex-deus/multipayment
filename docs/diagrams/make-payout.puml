@@ -1,0 +1,36 @@
+@startuml
+
+actor Merchant as m
+participant "pay-form-online.com" as p
+
+autonumber
+
+== Запрос списка проектов для запроса баланса ==
+m -> p: GET /api/v1/merchant/balance/project/
+p -> m: {results: [{project: <project_name>, currencies: [{name: "Доллар США", "slug": "usd"}, ...]}, ...]}
+m -> m: Выбор проекта для запроса баланса
+
+== Запрос баланса для выбранного проекта ==
+m -> p: GET /api/v1/merchant/balance/<project_name>/
+p -> m: {results: [{currency: {name: "Доллар США", "slug": "usd"}, "balance": 11.22}, ...]}
+
+== Запрос списка сервисов для вывода ==
+m -> p: GET /api/v1/merchant/service/payout/
+p -> m: {results: [{currencies: [{name: 'Доллар США', slug: 'usd'}, ...], project: <project_name>, schema: {<схема данных>}, ...}, ...]}
+
+== Создание выплаты ==
+m -> m: Выбор проекта и валюты для выплаты
+m -> p: POST {\n\tamount: <amount>, currency: <currency>,\n\tdata: <заполненная схема данных>,\n\tmerchant_external_id: <ID в системе мерчанта>,\n\tproject: <project_name>,\n\tcallback_url: <URL для уведомлений>\n}\n/api/v1/merchant/payout/
+p -> p: Создание выплаты
+p -> m: {id: <ID>}
+
+== Запрос статуса выплаты ==
+m -> p: GET /api/v1/merchant/payout/<ID>/
+p -> m: {...}
+
+== Уведомление об изменениях ==
+p -> p: Обработка выплаты
+p --> m: POST {...} <URL для уведомлений>
+m -> m: Проверка подписи и обработка уведомления
+
+@enduml

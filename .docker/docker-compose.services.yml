@@ -1,0 +1,82 @@
+version: "3.3"
+services:
+  pg:
+    image: postgres
+    container_name: multipayment_pg
+    hostname: pg
+    restart: always
+    volumes:
+      - multipayment_pg:/var/lib/postgresql/data
+    networks: [ "multipayment" ]
+    ports: [ "127.0.0.1:5432:5432" ]
+    environment:
+      POSTGRES_DB: main
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: pass
+
+  redis:
+    container_name: multipayment_redis
+    hostname: redis
+    image: redis
+    restart: always
+    networks: [ "multipayment" ]
+    ports: [ "127.0.0.1:6379:6379" ]
+
+  loki:
+    image: grafana/loki:2.9.2
+    container_name: multipayment_loki
+    command: -config.file=/etc/loki/local-config.yaml
+    networks: [ "multipayment" ]
+    expose: [ "3100" ]
+
+  promtail:
+    image: grafana/promtail:2.9.2
+    container_name: multipayment_promtail
+    command: -config.file=/etc/promtail/config.yml
+    volumes: [ "multipayment_promtail:/var/log" ]
+    networks: [ "multipayment" ]
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: multipayment_grafana
+    entrypoint:
+      - sh
+      - -euc
+      - |
+        mkdir -p /etc/grafana/provisioning/datasources
+        cat <<EOF > /etc/grafana/provisioning/datasources/ds.yaml
+        apiVersion: 1
+        datasources:
+        - name: Loki
+          type: loki
+          access: proxy 
+          orgId: 1
+          url: http://loki:3100
+          basicAuth: false
+          isDefault: true
+          version: 1
+          editable: false
+        EOF
+        /run.sh
+    depends_on: ["loki"]
+    environment:
+      GF_PATHS_PROVISIONING: /etc/grafana/provisioning
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    networks: [ "multipayment" ]
+    expose: [ "3000" ]
+
+volumes:
+  multipayment_promtail:
+    name: multipayment_promtail
+  multipayment_pg:
+    name: multipayment_pg
+  multipayment_media:
+    name: multipayment_media
+  multipayment_static:
+    name: multipayment_static
+
+networks:
+  multipayment:
+    name: multipayment

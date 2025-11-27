@@ -1,0 +1,17 @@
+[
+    {
+        "model": "merchant.merchant",
+        "pk": 1,
+        "fields": {
+            "name": "Primary",
+            "uuid": "42d1f516-5255-4931-a664-a9cb141ef0a0",
+            "secret": "d6e0b5d0-1309-48b5-af18-18b1f050c200",
+            "is_active": true,
+            "created": "2024-02-07T08:50:21.338Z",
+            "updated": "2024-02-07T08:50:21.338Z",
+            "providers": [
+                1
+            ]
+        }
+    }
+]

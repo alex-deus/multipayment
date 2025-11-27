@@ -1,0 +1,51 @@
+version: "3.3"
+
+x-django: &django
+  restart: always
+  build:
+    context: ..
+    dockerfile: .docker/Dockerfile
+  networks: [ "multipayment" ]
+  volumes:
+    - ..:/application/src/
+    - multipayment_media:/application/src/media
+    - multipayment_static:/application/src/static
+  environment:
+    - DEBUG=${DEBUG:-off}
+    - ALLOWED_HOSTS=*
+    - BASE_URL=https://pay-form-online.com
+    - SECRET_KEY=on1p-gsnj%nqva#74asn_6#1c12#8o)!4*#)9%fdfb34om#%yp
+    - ROLE=${ROLE:-prod}
+    - GUNICORN_LOG_LEVEL=info
+    - GUNICORN_WORKERS=3
+
+services:
+  back:
+    command: "run-web"
+    container_name: multipayment_back
+    hostname: back
+    ports: ["localhost:8000:8000"]
+    <<: *django
+
+  beat:
+    command: "run-beat"
+    container_name: multipayment_beat
+    <<: *django
+
+  worker:
+    command: "run-worker"
+    container_name: multipayment_worker
+    <<: *django
+
+networks:
+  multipayment:
+    external: true
+    name: multipayment
+
+volumes:
+  multipayment_media:
+#    external: true
+    name: multipayment_media
+  multipayment_static:
+#    external: true
+    name: multipayment_static
